@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="topbar">
+            <h1>Expense Tracker</h1>
+            <nav>
+                <a href="#dashboard_section">Dashboard</a>
+                <a href="#expenses_section">Expenses</a>
+                <button id="export_csv_button" type="button">Export CSV</button>
+            </nav>
+        </header>
+
+        <section id="dashboard_section">
+            <h2>Dashboard</h2>
+            <div class="dashboard">
+                <article class="card">
+                    <h3>Total Amount</h3>
+                    <p id="total_amount">0,00 zł</p>
+                </article>
+                <article class="card">
+                    <h3>Total Expenses</h3>
+                    <p id="total_expenses">0</p>
+                </article>
+                <article class="card">
+                    <h3>Average Amount</h3>
+                    <p id="average_amount">0,00 zł</p>
+                </article>
+            </div>
+            <div class="card chart-card">
+                <h3>Expenses by category</h3>
+                <div id="category_summary">Brak danych do wyświetlenia.</div>
+            </div>
+        </section>
+
+        <section id="add_expense_section" class="card">
+            <h2>Add expense</h2>
+            <form id="expense_form">
+                <label for="title">Title</label>
+                <input id="title" name="title" type="text" maxlength="100" required>
+
+                <label for="amount">Amount (PLN)</label>
+                <input id="amount" name="amount" type="number" min="0.01" step="0.01" required>
+
+                <label for="categories">Category</label>
+                <select id="categories" name="category" required>
+                    <option value="">Choose category</option>
+                    <option value="Jedzenie">Jedzenie</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Rachunki">Rachunki</option>
+                    <option value="Zakupy">Zakupy</option>
+                    <option value="Rozrywka">Rozrywka</option>
+                    <option value="Inne">Inne</option>
+                </select>
+                <button type="submit" id="submit_expense_button">Save expense</button>
+                <button type="button" id="cancel_edit_button" class="secondary" hidden>Cancel edit</button>
+            </form>
+            <p id="form_message" role="status"></p>
+        </section>
+
+        <section id="expenses_section" class="card">
+            <h2>Expenses</h2>
+            <div class="filters">
+                <label for="filter_category">Category</label>
+                <select id="filter_category">
+                    <option value="">All categories</option>
+                    <option value="Jedzenie">Jedzenie</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Rachunki">Rachunki</option>
+                    <option value="Zakupy">Zakupy</option>
+                    <option value="Rozrywka">Rozrywka</option>
+                    <option value="Inne">Inne</option>
+                </select>
+                <label for="sort_expenses">Sort</label>
+                <select id="sort_expenses">
+                    <option value="">Newest</option>
+                    <option value="asc">Amount: lowest first</option>
+                    <option value="desc">Amount: highest first</option>
+                </select>
+                <button id="apply_filters_button" type="button">Apply</button>
+                <button id="clear_filters_button" type="button" class="secondary">Clear</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th><th>Amount</th><th>Category</th><th>Date</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expenses_list"></tbody>
+                </table>
+            </div>
+            <p id="list_message" role="status"></p>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

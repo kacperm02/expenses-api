@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+expenses.db
+expenses_backup.db
+.env
+.idea/
+.vscode/
